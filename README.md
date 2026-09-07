@@ -84,42 +84,70 @@ That video has no high-resolution YouTube thumbnail (`maxresdefault` returns
 404), which is why the still is one of our own photos — set by `videoPoster` in
 `content.js`.
 
-## Publishing on GitHub Pages at vizazi.pt/dafundo
+## Hosting
 
-Every path in the site is relative, so it runs from a subfolder unchanged.
-Verified by serving it at `/dafundo/`.
+Live on GitHub Pages. Both repos exist, are public and have Pages enabled:
 
-**On the Free plan, a Pages repository must be public.** Private-repo Pages
-needs a paid plan. Making this one repo public has no effect on the private
-repos in the same account.
+| Repo | Role | Serves |
+|---|---|---|
+| `fmfcs/fmfcs.github.io` | user site, holds the `CNAME` | `vizazi.pt/` |
+| `fmfcs/dafundo` | this project | `vizazi.pt/dafundo/` |
 
-A custom domain cannot be pointed at a *path*, only at a whole site. The way to
-reach `vizazi.pt/dafundo` is to put the domain on your **user site**, which then
-covers your project sites at their repo name:
+A custom domain cannot be pointed at a *path*, only at a whole site. So the
+domain lives on the **user site**, and GitHub then serves project sites of the
+same account at their repo name — which is why the repo has to stay named
+`dafundo`. Nothing in this repo sets the domain; it inherits it.
 
-1. Create a public repo named exactly **`fmfcs.github.io`**. This is the user
-   site and it claims `vizazi.pt/`. It can hold nothing but a placeholder
-   `index.html` — the root will simply 404 or show that page.
-2. In its **Settings → Pages → Custom domain**, enter `vizazi.pt`. That commits
-   a `CNAME` file. Tick **Enforce HTTPS** once the certificate is issued.
-3. At the DNS host for `vizazi.pt`, add four A records for the apex, all with
-   host `@`:
+On the Free plan a Pages repo must be public. Private-repo Pages needs a paid
+plan. This has no effect on other private repos in the account.
 
-   ```
-   185.199.108.153   185.199.109.153   185.199.110.153   185.199.111.153
-   ```
+Pushing to `main` redeploys. Every path in the site is relative, so it works
+from the `/dafundo/` subfolder unchanged.
 
-   Optionally the AAAA records too, and a CNAME for `www` pointing at
-   `fmfcs.github.io` (the user site — never include a repo name here).
-4. Create a second public repo named exactly **`dafundo`**, push this project to
-   it, and enable Pages in **Settings → Pages** (branch `main`, folder `/`).
+### The one remaining step: DNS
 
-The site is then served at `https://vizazi.pt/dafundo/`, because a custom domain
-set on the user site applies to project sites too. The repo name *is* the path,
-so it has to stay `dafundo`. A visitor typing `vizazi.pt/dafundo` without the
-trailing slash gets a redirect that adds it.
+`vizazi.pt` is registered and its nameservers are AWS Route 53, but the apex has
+**no A record yet**, so nothing resolves. Until that is fixed the site is
+unreachable — and note that `fmfcs.github.io/dafundo/` now 301-redirects to
+`vizazi.pt/dafundo/`, so it is not a working fallback.
 
-DNS and the certificate take anywhere from a few minutes to a day.
+In the Route 53 console: hosted zone `vizazi.pt` -> Create record -> leave the
+name blank (apex), type **A**, and paste all four addresses, one per line:
+
+```
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+```
+
+Or from the CLI:
+
+```sh
+ZONE=$(aws route53 list-hosted-zones-by-name --dns-name vizazi.pt   --query 'HostedZones[0].Id' --output text)
+
+aws route53 change-resource-record-sets --hosted-zone-id "$ZONE" --change-batch '{
+  "Changes": [{ "Action": "UPSERT", "ResourceRecordSet": {
+    "Name": "vizazi.pt", "Type": "A", "TTL": 300,
+    "ResourceRecords": [
+      {"Value": "185.199.108.153"}, {"Value": "185.199.109.153"},
+      {"Value": "185.199.110.153"}, {"Value": "185.199.111.153"}
+    ]}}]}'
+```
+
+Optionally add the IPv6 AAAA records (`2606:50c0:8000::153` through
+`2606:50c0:8003::153`) and a CNAME for `www` pointing at `fmfcs.github.io` —
+the user site, never a repo name.
+
+Once DNS resolves, turn on **Enforce HTTPS** in the `fmfcs.github.io` repo under
+Settings -> Pages. The certificate is issued automatically and can take up to a
+day.
+
+To check what is deployed before DNS is live, ask GitHub's servers directly:
+
+```sh
+curl -H "Host: vizazi.pt" http://185.199.108.153/dafundo/
+```
 
 ### If the domain changes
 
