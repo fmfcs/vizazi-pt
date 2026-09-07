@@ -1,0 +1,16 @@
+# The original WhatsApp photos. They are the raw input to tools/build-media.py,
+# but media/full is the same 1200x1600 resolution, so nothing is lost by keeping
+# them out of a public repo. Keep your own backup — a fresh clone cannot re-run
+# the pipeline without them.
+media-source/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~

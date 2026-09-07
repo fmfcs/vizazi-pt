@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "01-pool",
+    "room": "outdoor",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "02-pool-garden",
+    "room": "outdoor",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "03-living-room",
+    "room": "living",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "04-living-room-wide",
+    "room": "living",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "05-living-room-tv",
+    "room": "living",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "06-living-dining",
+    "room": "living",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "07-dining-room",
+    "room": "living",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "08-dining-table",
+    "room": "living",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "09-kitchen",
+    "room": "kitchen",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "10-kitchen-nook",
+    "room": "kitchen",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "11-kitchen-lounge",
+    "room": "kitchen",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "12-suite",
+    "room": "bedrooms",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "13-suite-dressing",
+    "room": "bedrooms",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "14-kids-bedroom",
+    "room": "bedrooms",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "15-kids-bedroom-patio",
+    "room": "bedrooms",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "16-third-bedroom",
+    "room": "bedrooms",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "17-third-bedroom-wide",
+    "room": "bedrooms",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "18-patio",
+    "room": "outdoor",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "19-patio-dining",
+    "room": "outdoor",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "20-hallway-kitchen",
+    "room": "interior",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "21-hallway-shelving",
+    "room": "interior",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "22-hallway-entrance",
+    "room": "interior",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "23-storage-entrance",
+    "room": "utility",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "24-storage-room",
+    "room": "utility",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "25-storage-utility",
+    "room": "utility",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "26-laundry",
+    "room": "utility",
+    "w": 1200,
+    "h": 1600
+  },
+  {
+    "slug": "27-laundry-sink",
+    "room": "utility",
+    "w": 1200,
+    "h": 1600
+  }
+]
