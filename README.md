@@ -27,14 +27,22 @@ silently blank.
 ## Files
 
 ```
-index.html      page shell — sections and the lightbox markup
-styles.css      all styling
-content.js      ALL text (EN + PT), photo list and captions, contact, facts
-app.js          rendering, language switch, gallery filter, lightbox, video
-media/          web-ready photos (generated — see below)
-media-source/   the original WhatsApp photos (git-ignored, keep a backup)
-tools/          the image pipeline
+CNAME                     vizazi.pt — claims the domain for this repo
+index.html                deliberately blank; serves vizazi.pt/
+README.md                 this file
+dafundo/                  everything under vizazi.pt/dafundo/
+  index.html              page shell — sections and the lightbox markup
+  styles.css              all styling
+  content.js              ALL text (EN + PT), photos, captions, contact, facts
+  app.js                  rendering, language switch, filter, lightbox, video
+  media/                  web-ready photos (generated — see below)
+  media-source/           the original WhatsApp photos (git-ignored, back these up)
+  tools/build-media.py    the image pipeline
 ```
+
+The listing lives in `dafundo/`, so **the URL path comes from the folder name,
+not the repo name**. Renaming the folder moves the site; renaming the repo does
+not. To publish a second property later, add another folder beside it.
 
 ## Language handling
 
@@ -48,9 +56,9 @@ must have the same keys.
 
 ## Photos
 
-`media-source/` holds the 27 original WhatsApp files. It is **git-ignored**, so
+`dafundo/media-source/` holds the 27 original WhatsApp files. It is **git-ignored**, so
 keep your own backup — a fresh clone cannot re-run the pipeline without it.
-`tools/build-media.py` renames the files to readable names, orders them, and
+`dafundo/tools/build-media.py` renames the files to readable names, orders them, and
 writes two web sizes in both WebP and JPEG:
 
 ```
@@ -63,11 +71,11 @@ same pixel size as the source and only re-encoded (9.8 MB -> 5.9 MB). The real
 saving is `media/thumb`: the gallery grid is about 1 MB of WebP, loaded lazily.
 
 To re-run after adding, removing or reordering photos, edit the `PHOTOS` list in
-`tools/build-media.py`, then:
+`dafundo/tools/build-media.py`, then:
 
 ```sh
 python -m pip install Pillow      # once
-python tools/build-media.py
+python dafundo/tools/build-media.py
 ```
 
 Then update the matching `photos` array in `content.js` — the two lists share
@@ -86,64 +94,32 @@ That video has no high-resolution YouTube thumbnail (`maxresdefault` returns
 
 ## Hosting
 
-Live on GitHub Pages. Both repos exist, are public and have Pages enabled:
+Live at **https://vizazi.pt/dafundo/** on GitHub Pages, from a single repo:
 
-| Repo | Role | Serves |
-|---|---|---|
-| `fmfcs/fmfcs.github.io` | user site, holds the `CNAME` | `vizazi.pt/` |
-| `fmfcs/dafundo` | this project | `vizazi.pt/dafundo/` |
+| Repo | Role |
+|---|---|
+| `fmfcs/vizazi-pt` | holds `CNAME`, serves `vizazi.pt/` (blank) and `vizazi.pt/dafundo/` |
+| `fmfcs/fmfcs.github.io` | leftover user site, no custom domain, not part of this |
 
-A custom domain cannot be pointed at a *path*, only at a whole site. So the
-domain lives on the **user site**, and GitHub then serves project sites of the
-same account at their repo name — which is why the repo has to stay named
-`dafundo`. Nothing in this repo sets the domain; it inherits it.
+`CNAME` at the repo root is what claims the domain — a custom domain can only
+belong to one repo at a time, which is why the user site had to release it.
 
 On the Free plan a Pages repo must be public. Private-repo Pages needs a paid
 plan. This has no effect on other private repos in the account.
 
-Pushing to `main` redeploys. Every path in the site is relative, so it works
-from the `/dafundo/` subfolder unchanged.
+Pushing to `main` redeploys, usually within a minute. Every path inside the site
+is relative, so it works from the `/dafundo/` subfolder unchanged.
 
-### The one remaining step: DNS
+### DNS
 
-`vizazi.pt` is registered and its nameservers are AWS Route 53, but the apex has
-**no A record yet**, so nothing resolves. Until that is fixed the site is
-unreachable — and note that `fmfcs.github.io/dafundo/` now 301-redirects to
-`vizazi.pt/dafundo/`, so it is not a working fallback.
-
-In the Route 53 console: hosted zone `vizazi.pt` -> Create record -> leave the
-name blank (apex), type **A**, and paste all four addresses, one per line:
+`vizazi.pt` is on AWS Route 53 with four apex A records pointing at GitHub:
 
 ```
-185.199.108.153
-185.199.109.153
-185.199.110.153
-185.199.111.153
+185.199.108.153   185.199.109.153   185.199.110.153   185.199.111.153
 ```
 
-Or from the CLI:
-
-```sh
-ZONE=$(aws route53 list-hosted-zones-by-name --dns-name vizazi.pt   --query 'HostedZones[0].Id' --output text)
-
-aws route53 change-resource-record-sets --hosted-zone-id "$ZONE" --change-batch '{
-  "Changes": [{ "Action": "UPSERT", "ResourceRecordSet": {
-    "Name": "vizazi.pt", "Type": "A", "TTL": 300,
-    "ResourceRecords": [
-      {"Value": "185.199.108.153"}, {"Value": "185.199.109.153"},
-      {"Value": "185.199.110.153"}, {"Value": "185.199.111.153"}
-    ]}}]}'
-```
-
-Optionally add the IPv6 AAAA records (`2606:50c0:8000::153` through
-`2606:50c0:8003::153`) and a CNAME for `www` pointing at `fmfcs.github.io` —
-the user site, never a repo name.
-
-Once DNS resolves, turn on **Enforce HTTPS** in the `fmfcs.github.io` repo under
-Settings -> Pages. The certificate is issued automatically and can take up to a
-day.
-
-To check what is deployed before DNS is live, ask GitHub's servers directly:
+One A record with four values, not four records. HTTPS is enforced, and the
+certificate renews itself. To check a deploy before DNS changes propagate:
 
 ```sh
 curl -H "Host: vizazi.pt" http://185.199.108.153/dafundo/
@@ -151,13 +127,13 @@ curl -H "Host: vizazi.pt" http://185.199.108.153/dafundo/
 
 ### If the domain changes
 
-Three places hard-code `https://vizazi.pt/dafundo/`, all in the `<head>` of
-`index.html`: `og:url` and `og:image`. These have to be absolute URLs —
+Two tags hard-code `https://vizazi.pt/dafundo/`, both in the `<head>` of
+`dafundo/index.html`: `og:url` and `og:image`. These have to be absolute URLs —
 a relative `og:image` silently breaks the WhatsApp and Facebook link preview,
 which matters for a listing people forward to each other.
 
 `media/social-card.jpg` is the preview image: a 1200×630 landscape crop of the
-pool photo, regenerated by `tools/build-media.py` (see `SOCIAL_CARD` there).
+pool photo, regenerated by `dafundo/tools/build-media.py` (see `SOCIAL_CARD` there).
 Every source photo is portrait, and previews crop to landscape, so it is worth
 choosing that crop rather than letting each platform guess.
 
@@ -168,16 +144,20 @@ photos carry no EXIF or GPS data — WhatsApp had already stripped it, and the
 pipeline writes none — so the images give away nothing beyond what they show.
 `media-source/` is git-ignored, so the originals are not published.
 
+The root `index.html` is intentionally empty and carries `noindex`, so
+`vizazi.pt` itself shows a blank page and stays out of search results.
+
 ## Other hosts
 
 Nothing here is GitHub-specific. Netlify, Cloudflare Pages or ordinary shared
-hosting all work: upload `index.html`, `styles.css`, `app.js`, `content.js` and
-`media/`. `media-source/` and `tools/` are not needed at runtime.
+hosting all work: upload the contents of `dafundo/` — `index.html`,
+`styles.css`, `app.js`, `content.js` and `media/`. `media-source/` and `tools/`
+are not needed at runtime.
 
 To preview locally:
 
 ```sh
-npx http-server -p 8000 .      # then open http://127.0.0.1:8000
+npx http-server -p 8000 .      # then open http://127.0.0.1:8000/dafundo/
 ```
 
-Opening `index.html` directly from the filesystem also works.
+Opening `dafundo/index.html` directly from the filesystem also works.
