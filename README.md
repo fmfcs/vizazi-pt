@@ -145,7 +145,7 @@ GitHub Pages, from this repo alone.
 | Repo | Role |
 |---|---|
 | `fmfcs/vizazi-pt` | holds `CNAME`, serves everything under `vizazi.pt` |
-| `fmfcs/fmfcs.github.io` | leftover user site, no custom domain, unrelated |
+| `fmfcs/fmfcs.github.io` | **not needed.** A leftover from the first setup, when the domain had to sit on the user site. It holds no `CNAME` and serves nothing but a placeholder at `fmfcs.github.io`. Safe to delete. |
 
 `CNAME` at the repo root is what claims the domain. A custom domain can only
 belong to one repo at a time, which is why the user site had to release it.
