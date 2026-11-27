@@ -133,6 +133,9 @@
     email:
       '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' +
       '<path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 4.8-8-4.8V6l8 4.8L20 6v2.2Z"/></svg>',
+    plans:
+      '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M3 3h18v18H3V3Zm2 2v14h6v-4h2v4h6V5h-6v6h-2V9H9V7h2V5H5Z"/></svg>',
     whatsapp:
       '<svg class="ico ico-whatsapp" viewBox="0 0 24 24" aria-hidden="true">' +
       '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15' +
@@ -155,6 +158,9 @@
     if (c.email) {
       rows.push(["email", t.contactEmail, c.email,
         "mailto:" + c.email + "?subject=" + encodeURIComponent(t.contactEmailSubject)]);
+    }
+    if (SITE.plans && SITE.plans.length) {
+      rows.push(["plans", t.contactPlans, t.contactPlansValue, "plantas.html"]);
     }
     if (c.whatsapp) {
       var wa = c.whatsapp;

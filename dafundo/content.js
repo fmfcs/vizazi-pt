@@ -19,10 +19,32 @@ window.SITE = {
 
   contact: {
     email: "dafundo@vizazi.pt",
-    // Digits only, with country code — used to build the wa.me link.
-    // `display` is what the visitor reads.
-    whatsapp: { number: "351915559977", display: "+351 915 559 977" },
   },
+
+  /* Floor plans, listed on plantas.html in this order. `file` is a PDF in
+     plans/. Remove every row and the "Plans" link on the main page goes too. */
+  plans: [
+    { file: "planta-geral.pdf",
+      en: "General floor plan", pt: "Planta geral",
+      enText: "Ground-floor plan: every room numbered, with dimensions, built-in wardrobes, floor finishes and the pool.",
+      ptText: "Planta do piso 0: compartimentos numerados, cotas, armários, pavimentos e piscina." },
+    { file: "planta-tetos.pdf",
+      en: "Ceiling plan", pt: "Planta de tetos",
+      enText: "False ceilings, ceiling heights and light points.",
+      ptText: "Tetos falsos, pés-direitos e pontos de luz." },
+    { file: "planta-alteracoes.pdf",
+      en: "Alterations plan", pt: "Planta de alterações",
+      enText: "Walls taken down and walls built in the renovation.",
+      ptText: "Paredes demolidas e paredes construídas na remodelação." },
+    { file: "arranjos-exteriores.pdf",
+      en: "Outdoor areas", pt: "Arranjos exteriores",
+      enText: "Pool (2.00 × 4.50 m), lawn (15.90 m²), steps and technical area.",
+      ptText: "Piscina (2,00 × 4,50 m), relvado (15,90 m²), escadas e zona técnica." },
+    { file: "mapa-cozinha.pdf",
+      en: "Kitchen layout", pt: "Mapa da cozinha",
+      enText: "Plan, two elevations and the list of kitchen cabinets.",
+      ptText: "Planta, dois alçados e lista de armários da cozinha." },
+  ],
 
   /* The facts strip, in this order. Add or remove a row here and the page
      follows — each key just needs a matching label in i18n below
@@ -37,7 +59,6 @@ window.SITE = {
     bedrooms: "3 (1 suite)",
     bathrooms: "1 + suite",
     area: "150 m²",
-    rent: { en: "3,000 € / month", pt: "3.000 € / mês" },
   },
 
   /* Gallery. `room` must match a key in the `rooms` block of I18N below.
@@ -166,7 +187,7 @@ window.SITE = {
         "Weekly pool maintenance and high-speed Wi-Fi, both included in the rent",
       ],
       detailsNote:
-        "Long-term let, unfurnished — the furniture in the photos is not included. Get in touch for the floor plan, the exact address and a viewing.",
+        "Long-term let, unfurnished — the furniture in the photos is not included. The floor plans are linked below. Get in touch for the exact address and a viewing.",
 
       contactTitle: "Arrange a viewing",
       contactText:
@@ -174,6 +195,13 @@ window.SITE = {
       contactEmail: "Email",
       contactWhatsapp: "WhatsApp",
       contactEmailSubject: "House in Dafundo — viewing request",
+      contactPlans: "Plans",
+      contactPlansValue: "See the floor plans",
+      plansPageTitle: "Floor plans — House in Dafundo",
+      plansTitle: "Floor plans",
+      plansText: "Drawings from the architecture project for the renovation, ground floor, scale 1:50. Each one opens as an A3 PDF.",
+      plansView: "View",
+      plansBack: "Back to the house",
       contactWhatsappMessage: "Hello! I saw the listing for the house in Dafundo and would like to arrange a viewing.",
 
       close: "Close",
@@ -249,7 +277,7 @@ window.SITE = {
         "Manutenção semanal da piscina e Wi-Fi de alta velocidade, incluídos na renda",
       ],
       detailsNote:
-        "Arrendamento de longa duração, não mobilada — a mobília das fotografias não está incluída. Contacte-me para receber a planta, a morada exata e marcar uma visita.",
+        "Arrendamento de longa duração, não mobilada — a mobília das fotografias não está incluída. As plantas estão disponíveis mais abaixo. Contacte-me para receber a morada exata e marcar uma visita.",
 
       contactTitle: "Marcar uma visita",
       contactText:
@@ -257,6 +285,13 @@ window.SITE = {
       contactEmail: "Email",
       contactWhatsapp: "WhatsApp",
       contactEmailSubject: "Casa no Dafundo — pedido de visita",
+      contactPlans: "Plantas",
+      contactPlansValue: "Ver as plantas da casa",
+      plansPageTitle: "Plantas — Casa no Dafundo",
+      plansTitle: "Plantas",
+      plansText: "Desenhos do projeto de arquitetura da remodelação, piso 0, à escala 1/50. Cada um abre em PDF, formato A3.",
+      plansView: "Ver",
+      plansBack: "Voltar à casa",
       contactWhatsappMessage: "Olá! Vi o anúncio da casa no Dafundo e gostaria de marcar uma visita.",
 
       close: "Fechar",
