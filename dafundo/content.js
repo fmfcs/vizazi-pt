@@ -21,8 +21,8 @@ window.SITE = {
     email: "dafundo@vizazi.pt",
   },
 
-  /* Floor plans, listed on plantas.html in this order. `file` is a PDF in
-     plans/. Remove every row and the "Plans" link on the main page goes too. */
+  /* Floor plans, listed on plans/ (plans/index.html) in this order. `file` is a PDF
+     in that same folder. Remove every row and the "Plans" link on the main page goes too. */
   plans: [
     { file: "planta-geral.pdf",
       en: "General floor plan", pt: "Planta geral",

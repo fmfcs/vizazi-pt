@@ -160,7 +160,7 @@
         "mailto:" + c.email + "?subject=" + encodeURIComponent(t.contactEmailSubject)]);
     }
     if (SITE.plans && SITE.plans.length) {
-      rows.push(["plans", t.contactPlans, t.contactPlansValue, "plantas.html"]);
+      rows.push(["plans", t.contactPlans, t.contactPlansValue, "plans/"]);
     }
     if (c.whatsapp) {
       var wa = c.whatsapp;

@@ -46,7 +46,7 @@
       return "<li>" +
         '<div class="plan-body"><h3>' + name + "</h3>" +
         "<p>" + escapeHtml(p[lang + "Text"]) + "</p></div>" +
-        '<a class="btn btn-primary" href="plans/' + encodeURI(p.file) + '"' +
+        '<a class="btn btn-primary" href="' + encodeURI(p.file) + '"' +
         ' target="_blank" rel="noopener" aria-label="' + escapeHtml(t.plansView) + ": " + name + '">' +
         escapeHtml(t.plansView) + "</a></li>";
     }).join("");
